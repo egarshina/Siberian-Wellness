@@ -444,7 +444,7 @@
             padding: 18px;
             border-radius: 18px;
             background: rgba(217, 160, 102, 0.16);
-            border: 1px solid rgba(217, 160, 102, 0.55);
+            border: 1px dashed rgba(217, 160, 102, 0.7);
         }
         .team-experience-slot-title {
             color: var(--terracotta);
@@ -662,6 +662,16 @@
                 height: 380px;
             }
         }
+        @media (max-width: 640px) {
+            .photo-badge {
+                margin-left: 26px;
+                margin-right: 14px;
+            }
+            .header-actions {
+                width: 100%;
+                justify-content: center;
+            }
+        }
         .sw-legend {
             display: flex;
             gap: 24px;
@@ -842,10 +852,6 @@
         #geo-modal .leaflet-control-zoom a:hover {
             background: #F2ECE4 !important;
         }
-            @media (max-width: 640px) {
-            .brand { padding-left: 12px; }
-            .header-actions { width: 100%; justify-content: center; }
-        }
     </style>
 </head>
 <body>
@@ -1003,9 +1009,9 @@
 
                     <div id="team-experience-slot" class="team-experience-slot">
                         <div class="team-experience-slot-title">✨ Опыт нашей команды и наставника</div>
-                        <p><strong>Моя наставница — Екатерина.</strong> Ориентируюсь на её пример: она получила автомобиль от Siberian Wellness, её доход — больше 100 000 ₽ в месяц, а компания оплачивала ей поездку на производство в Новосибирск.</p>
-                        <p><strong>В нашей команде люди реально растут.</strong> Есть автобонусы и путешествия. Принцип команды: никакого спама — только живые звонки, где разбираем вопросы и возникающие ситуации.</p>
-                        <p><strong>Мой путь.</strong> Больше года пользуюсь продукцией сама — ушли боли в коленях, стала спокойнее и увереннее. Год назад стала бизнес-партнёром и строю свою команду. Работаю в основном через реальные знакомства и постепенно осваиваю онлайн — то, что идёт небыстро, это норма.</p>
+                        <p><strong>Моя наставница — Екатерина.</strong> Она одна из тех, на кого я ориентируюсь: доход команды больше 100 000 ₽ в месяц, от компании за результаты получила автомобиль, а поездку на производство в Новосибирск компания оплатила сама.</p>
+                        <p><strong>Команда, где реально растут.</strong> Быстрый рост, автобонусы и путешествия — всё это есть у нас в команде. Наш принцип: никакого спама. Только живые звонки, на которых разбираем вопросы и возникающие ситуации.</p>
+                        <p><strong>Мой личный опыт.</strong> Продукцией пользуюсь больше года, а около года назад стала бизнес-партнёром. Пока клиенты приходят через реальные знакомства, онлайн идёт медленнее — и это норма. Новичкам больше всего люблю рассказывать, как я сама пользуюсь продуктом и как это помогло мне и моей семье.</p>
                     </div>
                 </div>
 
@@ -1021,59 +1027,7 @@
         </div>
     </section>
 
-    <!-- ОТЗЫВЫ: временно скрыты. Чтобы вернуть отзывы, удалите строку "&lt;!--" ниже и строку "/ОТЗЫВЫ" в конце блока -->
-    <section class="section">
-        <div class="container">
-            <div class="section-head">
-                <span class="eyebrow">Тёплые слова</span>
-                <h2>Что пишут клиенты после подбора</h2>
-            </div>
-
-            <div class="reviews-grid">
-                <div class="review-card">
-                    <a href="https://vk.ru/" target="_blank" rel="noopener" class="review-author-link">
-                        <div class="review-ava">М</div>
-                        <div>
-                            <div class="review-name">Марина, 42 года</div>
-                            <div style="font-size: 12px; color: var(--muted);">клиент команды</div>
-                        </div>
-                    </a>
-                    <div class="review-bubble">
-                        Светлана, спасибо вам огромное! Пропила программу по вашей рекомендации — впервые за полгода начала нормально высыпаться и перестала срываться вечерами. Очень рада, что обратилась ❤️
-                    </div>
-                </div>
-
-                <div class="review-card">
-                    <a href="https://vk.ru/" target="_blank" rel="noopener" class="review-author-link">
-                        <div class="review-ava" style="background: var(--terracotta); color: var(--charcoal);">О</div>
-                        <div>
-                            <div class="review-name">Ольга, 36 лет</div>
-                            <div style="font-size: 12px; color: var(--muted);">привилегированный клиент</div>
-                        </div>
-                    </a>
-                    <div class="review-bubble">
-                        Очень понравилось, что вы не стали навязывать полкаталога, а подобрали ровно 3 средства под мой бюджет. И карту с кэшбэком помогли оформить — уже вернулись первые бонусы!
-                    </div>
-                </div>
-
-                <div class="review-card">
-                    <a href="https://vk.ru/" target="_blank" rel="noopener" class="review-author-link">
-                        <div class="review-ava" style="background: var(--pine-light);">Е</div>
-                        <div>
-                            <div class="review-name">Елена, 49 лет</div>
-                            <div style="font-size: 12px; color: var(--muted);">клиент команды</div>
-                        </div>
-                    </a>
-                    <div class="review-bubble">
-                        Заказывала уход и комплекс для кожи по вашему совету — подруги на работе спросили, в какой салон я начала ходить 😊 Спасибо за чуткость и подробные подсказки!
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-    <!-- /ОТЗЫВЫ -->
-
-    <footer>
+        <footer>
         <div class="container footer-inner">
             <div>
                 <div class="serif" style="font-size: 22px; font-weight: 700; color: var(--pine);">Светлана • Консультант Siberian Wellness</div>
@@ -1787,32 +1741,31 @@
             }
         });
 
-        // VK: на телефоне сначала пробуем открыть приложение VK
+        // VK: на телефоне сначала пробуем открыть приложение, иначе — веб-версию
         (function () {
-            if (!/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) return;
+            var isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+            if (!isMobile) return;
             document.addEventListener("click", function (e) {
-                var link = e.target.closest ? e.target.closest('a[href*="vk.com/im"], a[href*="vk.ru/id"]') : null;
+                var link = e.target.closest && e.target.closest('a[href*="vk.com/im"]');
                 if (!link) return;
-                var href = link.getAttribute("href") || "";
-                if (href.indexOf("intent://") === 0 || href.indexOf("vk://") === 0) return;
-                var sel = (href.match(/sel=(\d+)/) || [])[1] || VK_USER_ID;
-                if (/Android/i.test(navigator.userAgent)) {
-                    e.preventDefault();
-                    // если приложения нет, браузер сам откроет fallback-ссылку
-                    window.location.href = "intent://vk.com/im?sel=" + sel +
-                        "#Intent;scheme=vk;package=com.vkontakte.android;S.browser_fallback_url=" +
-                        encodeURIComponent(href) + ";end";
-                } else {
-                    e.preventDefault();
-                    var t = Date.now();
-                    window.location.href = "vk://vk.com/im?sel=" + sel;
-                    setTimeout(function () {
-                        if (Date.now() - t < 1600 && !document.hidden) {
-                            window.location.href = href;
-                        }
-                    }, 1200);
+                e.preventDefault();
+                var webUrl = link.href;
+                var andUri = "intent://" + webUrl.replace(/^https?:\/\//, "") +
+                    "#Intent;scheme=https;package=com.vkontakte.android;end";
+                var started = false;
+                function fallback() {
+                    if (!started) { started = true; window.location.href = webUrl; }
                 }
-            });
+                if (/Android/i.test(navigator.userAgent)) {
+                    var t = setTimeout(fallback, 1500);
+                    window.location.href = andUri;
+                } else {
+                    // iOS: vk:// + fallback
+                    var t2 = setTimeout(fallback, 1200);
+                    window.location.href = "vk://";
+                    setTimeout(function(){ clearTimeout(t2); fallback(); }, 1200);
+                }
+            }, true);
         })();
     </script>
 </body>
