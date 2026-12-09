@@ -444,7 +444,7 @@
             padding: 18px;
             border-radius: 18px;
             background: rgba(217, 160, 102, 0.16);
-            border: 1px dashed rgba(217, 160, 102, 0.7);
+            border: 1px solid rgba(217, 160, 102, 0.55);
         }
         .team-experience-slot-title {
             color: var(--terracotta);
@@ -661,16 +661,6 @@
             #sw-map {
                 height: 380px;
             }
-            .avatar-circle {
-                margin-left: 8px;
-            }
-            .header-inner {
-                justify-content: center;
-            }
-            .header-actions {
-                width: 100%;
-                justify-content: center;
-            }
         }
         .sw-legend {
             display: flex;
@@ -852,6 +842,10 @@
         #geo-modal .leaflet-control-zoom a:hover {
             background: #F2ECE4 !important;
         }
+            @media (max-width: 640px) {
+            .brand { padding-left: 12px; }
+            .header-actions { width: 100%; justify-content: center; }
+        }
     </style>
 </head>
 <body>
@@ -1008,8 +1002,10 @@
                     </div>
 
                     <div id="team-experience-slot" class="team-experience-slot">
-                        <div class="team-experience-slot-title">✨ Опыт нашей команды и наставника (место под данные)</div>
-                        <p>Сюда добавим 2–3 коротких факта о пути наставника и результатах команды, когда вы заполните мини-интервью.</p>
+                        <div class="team-experience-slot-title">✨ Опыт нашей команды и наставника</div>
+                        <p><strong>Моя наставница — Екатерина.</strong> Ориентируюсь на её пример: она получила автомобиль от Siberian Wellness, её доход — больше 100 000 ₽ в месяц, а компания оплачивала ей поездку на производство в Новосибирск.</p>
+                        <p><strong>В нашей команде люди реально растут.</strong> Есть автобонусы и путешествия. Принцип команды: никакого спама — только живые звонки, где разбираем вопросы и возникающие ситуации.</p>
+                        <p><strong>Мой путь.</strong> Больше года пользуюсь продукцией сама — ушли боли в коленях, стала спокойнее и увереннее. Год назад стала бизнес-партнёром и строю свою команду. Работаю в основном через реальные знакомства и постепенно осваиваю онлайн — то, что идёт небыстро, это норма.</p>
                     </div>
                 </div>
 
@@ -1025,12 +1021,13 @@
         </div>
     </section>
 
+    <!-- ОТЗЫВЫ: временно скрыты. Чтобы вернуть отзывы, удалите строку "&lt;!--" ниже и строку "/ОТЗЫВЫ" в конце блока -->
     <section class="section">
         <div class="container">
             <div class="section-head">
                 <span class="eyebrow">Тёплые слова</span>
                 <h2>Что пишут клиенты после подбора</h2>
-                            </div>
+            </div>
 
             <div class="reviews-grid">
                 <div class="review-card">
@@ -1074,6 +1071,7 @@
             </div>
         </div>
     </section>
+    <!-- /ОТЗЫВЫ -->
 
     <footer>
         <div class="container footer-inner">
@@ -1788,43 +1786,34 @@
                 });
             }
         });
-    </script>
 
-    <script>
-    // Мобильное открытие VK: сначала пробуем приложение, при неудаче — веб-версию
-    (function () {
-        var isMobile = /Android|iPhone|iPad|iPod|Opera Mini|IEMobile/i.test(navigator.userAgent);
-        if (!isMobile) return;
-        var isAndroid = /Android/i.test(navigator.userAgent);
-
-        document.addEventListener('click', function (e) {
-            var a = e.target.closest && e.target.closest('a[href*="vk.com/im"]');
-            if (!a) return;
-
-            var webUrl = a.getAttribute('href');
-            var selMatch = webUrl.match(/sel=([^&"]*)/);
-            var sel = selMatch ? selMatch[1] : '';
-
-            if (isAndroid) {
-                // Android: intent-ссылка откроет приложение VK, если оно установлено,
-                // иначе браузер сам откроет fallback (веб-версию)
-                e.preventDefault();
-                window.location.href = 'intent://im?sel=' + sel +
-                    '#Intent;scheme=vk;package=com.vkontakte.android;S.browser_fallback_url=' +
-                    encodeURIComponent(webUrl) + ';end';
-            } else {
-                // iOS: пробуем схему приложения, если не сработало — возвращаемся на веб
-                e.preventDefault();
-                var started = Date.now();
-                window.location.href = 'vk://im?sel=' + sel;
-                setTimeout(function () {
-                    if (!document.hidden && Date.now() - started < 2500) {
-                        window.location.href = webUrl;
-                    }
-                }, 1200);
-            }
-        }, true);
-    })();
+        // VK: на телефоне сначала пробуем открыть приложение VK
+        (function () {
+            if (!/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) return;
+            document.addEventListener("click", function (e) {
+                var link = e.target.closest ? e.target.closest('a[href*="vk.com/im"], a[href*="vk.ru/id"]') : null;
+                if (!link) return;
+                var href = link.getAttribute("href") || "";
+                if (href.indexOf("intent://") === 0 || href.indexOf("vk://") === 0) return;
+                var sel = (href.match(/sel=(\d+)/) || [])[1] || VK_USER_ID;
+                if (/Android/i.test(navigator.userAgent)) {
+                    e.preventDefault();
+                    // если приложения нет, браузер сам откроет fallback-ссылку
+                    window.location.href = "intent://vk.com/im?sel=" + sel +
+                        "#Intent;scheme=vk;package=com.vkontakte.android;S.browser_fallback_url=" +
+                        encodeURIComponent(href) + ";end";
+                } else {
+                    e.preventDefault();
+                    var t = Date.now();
+                    window.location.href = "vk://vk.com/im?sel=" + sel;
+                    setTimeout(function () {
+                        if (Date.now() - t < 1600 && !document.hidden) {
+                            window.location.href = href;
+                        }
+                    }, 1200);
+                }
+            });
+        })();
     </script>
 </body>
 </html>
